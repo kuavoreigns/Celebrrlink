@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T22:59:47Z",
+  "title": "Design System: Our Christmas Tree",
+  "extensions": {
+    "colorMeta": {
+      "forest": {
+        "role": "primary",
+        "displayName": "Forest",
+        "canonical": "#285d43"
+      },
+      "forest-dark": {
+        "role": "primary",
+        "displayName": "Forest Dark",
+        "canonical": "#193f2e"
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Soft Ground",
+        "canonical": "#f6f7f2"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#fffefa"
+      },
+      "cranberry": {
+        "role": "accent",
+        "displayName": "Cranberry",
+        "canonical": "#a63e3e"
+      },
+      "gold": {
+        "role": "accent",
+        "displayName": "Quiet Gold",
+        "canonical": "#b48b3b"
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Page Headline",
+        "purpose": "Responsive page title and primary message hierarchy."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Guestbook copy, form content, and message text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels and compact supporting information."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-soft",
+        "value": "0 12px 30px rgba(32, 54, 39, 0.08)",
+        "purpose": "Separate the message panel from the page without heavy elevation."
+      },
+      {
+        "name": "dialog",
+        "value": "0 20px 55px rgba(17, 35, 25, 0.23)",
+        "purpose": "Keep the selected message legible above the dimmed page."
+      }
+    ],
+    "motion": [
+      {
+        "name": "interface-ease",
+        "value": "cubic-bezier(0.2, 0.75, 0.25, 1)",
+        "purpose": "Gentle transitions for buttons, fields, and the message dialog."
+      },
+      {
+        "name": "dialog-arrive",
+        "value": "420ms",
+        "purpose": "Short entrance for the selected gift message."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "560px"
+      },
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "wide",
+        "value": "1500px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Add Gift Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action that adds the visitor's holiday wish to the shared tree.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\"><span class=\"ds-btn-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\"><path d=\"M8 3.5v9M3.5 8h9\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><span>Add your gift</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; gap: 9px; padding: 0 18px; border: 1px solid var(--color-forest-dark); border-radius: 8px; background: var(--color-forest-dark); color: #fff; font: 650 14px/1.4 Aptos, 'Segoe UI', sans-serif; cursor: pointer; transition: background 180ms cubic-bezier(0.2, 0.75, 0.25, 1), transform 180ms cubic-bezier(0.2, 0.75, 0.25, 1); } .ds-btn-primary:hover { transform: translateY(-1px); background: var(--color-forest); } .ds-btn-primary:focus-visible { outline: 3px solid #bd9a50; outline-offset: 3px; } .ds-btn-mark { display: grid; width: 19px; height: 19px; place-items: center; border: 1px solid rgba(255,255,255,.65); border-radius: 50%; } .ds-btn-mark svg { width: 14px; height: 14px; }"
+    },
+    {
+      "name": "Share Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary header action for sharing the current tree link.",
+      "html": "<button class=\"ds-share\" type=\"button\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12.5 3.75h3.75V7.5M9.5 10.5l6.5-6.5M15 10v5.25a1 1 0 0 1-1 1H4.75a1 1 0 0 1-1-1V5.75a1 1 0 0 1 1-1H10\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Share this tree</span></button>",
+      "css": ".ds-share { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 9px; padding: 0 16px; border: 1px solid #cbd6c9; border-radius: 8px; background: var(--color-paper); color: var(--color-forest-dark); font: 650 14px/1.4 Aptos, 'Segoe UI', sans-serif; cursor: pointer; transition: background 180ms cubic-bezier(0.2, 0.75, 0.25, 1), transform 180ms cubic-bezier(0.2, 0.75, 0.25, 1); } .ds-share:hover { transform: translateY(-1px); background: #f1f5ee; } .ds-share:focus-visible { outline: 3px solid #bd9a50; outline-offset: 3px; } .ds-share svg { width: 17px; height: 17px; }"
+    },
+    {
+      "name": "Wish Field",
+      "kind": "input",
+      "refersTo": "body",
+      "description": "Labeled multiline field for the guest's holiday message.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-wish\">Your holiday message</label><textarea class=\"ds-field\" id=\"ds-wish\" rows=\"4\" placeholder=\"Wishing you a season full of little joys…\"></textarea>",
+      "css": ".ds-field-label { display: block; margin-bottom: 8px; color: #34463a; font: 650 13px/1.4 Aptos, 'Segoe UI', sans-serif; } .ds-field { display: block; width: 100%; min-height: 112px; padding: 12px 13px; resize: vertical; border: 1px solid #d6dfd4; border-radius: 8px; background: #fff; color: var(--color-ink); font: 400 14px/1.5 Aptos, 'Segoe UI', sans-serif; transition: border-color 160ms cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 160ms cubic-bezier(0.2, 0.75, 0.25, 1); } .ds-field::placeholder { color: #78847a; opacity: 1; } .ds-field:focus { border-color: #6d9472; box-shadow: 0 0 0 3px rgba(40,93,67,.1); outline: none; } .ds-field:focus-visible { outline: 2px solid #bd9a50; outline-offset: 2px; }"
+    },
+    {
+      "name": "Message Panel",
+      "kind": "card",
+      "refersTo": "rounded.lg",
+      "description": "Paper surface that groups the message form and keeps the contribution task prominent.",
+      "html": "<section class=\"ds-panel\"><h2>Leave a little wish</h2><p>Write a message and we’ll wrap it up as a gift.</p></section>",
+      "css": ".ds-panel { padding: 27px; border: 1px solid var(--color-line); border-radius: 22px; background: var(--color-paper); box-shadow: 0 12px 30px rgba(32,54,39,.08); } .ds-panel h2 { margin: 0; color: #25392c; font: 650 22px/1.2 Aptos, 'Segoe UI', sans-serif; letter-spacing: -.035em; } .ds-panel p { margin: 8px 0 0; color: var(--color-muted); font: 400 14px/1.5 Aptos, 'Segoe UI', sans-serif; }"
+    },
+    {
+      "name": "Gift Swatch",
+      "kind": "custom",
+      "description": "Small wrapped-gift cue used to identify a message in the list.",
+      "html": "<span class=\"ds-gift\" aria-hidden=\"true\"><span></span></span>",
+      "css": ".ds-gift { position: relative; display: grid; width: 36px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 5px; background: #b8423c; } .ds-gift::before { position: absolute; top: 0; bottom: 0; left: 14px; width: 7px; background: rgba(244,224,169,.88); content: ''; } .ds-gift::after { position: absolute; top: 10px; right: 0; left: 0; height: 5px; background: rgba(244,224,169,.88); content: ''; } .ds-gift span { position: absolute; z-index: 1; top: -4px; left: 14px; width: 8px; height: 7px; border: 2px solid #d2ad54; border-radius: 50% 50% 0 50%; transform: rotate(38deg); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A wish, wrapped in evergreen",
+    "overview": "This interface is a familiar shared guestbook, not a dashboard. Warm paper and quiet evergreen surfaces keep the writing task clear; the three-dimensional tree and wrapped gifts provide the seasonal character. The experience is calm and welcoming, with conventional controls and a clear reading order.\n\nThe tree is the central artifact rather than a decorative banner. Guests see an empty tree, leave a short wish, and understand that it joins the shared collection. On wide screens the form sits beside the tree; on narrow screens it follows below.",
+    "keyCharacteristics": [
+      "Interactive 3D evergreen with gift boxes, lights, and a star.",
+      "Legible, familiar guestbook controls.",
+      "Restrained seasonal color around warm neutral surfaces."
+    ],
+    "rules": [
+      {
+        "name": "The Tree-First Rule",
+        "body": "Keep the evergreen and its gifts as the expressive center; controls remain conventional and easy to scan.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep the tree, gifts, and contribution form in the first-use path.",
+      "Do preserve a clear empty state, loading feedback, and recoverable errors.",
+      "Do keep gift messages readable outside the 3D canvas."
+    ],
+    "donts": [
+      "Don't replace the chosen familiar guestbook direction with an experimental mosaic.",
+      "Don't use a static tree image in place of the interactive 3D scene.",
+      "Don't imply that the current MVP has moderation, accounts, or a public deployment."
+    ]
+  }
+}
